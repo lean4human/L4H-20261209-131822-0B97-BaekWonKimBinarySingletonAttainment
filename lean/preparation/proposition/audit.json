@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes n = 6, where the proposed number of entangled pairs is zero and the exact distance is three.",
+      "clause": "binary-existence",
+      "conclusion": "The proposition asserts existence at some eligible length. Its negation excludes attainment at every eligible length.",
+      "definitions": "In Table 1 the conditions σ = 2 and Δ = 0 for k = 2 give d = n − 3 and c = n − 6. Section 2 encodes a stabilizer through its symplectic dual.",
+      "dependencies": "Section 5 on p. 10 specifies the open equality case. Section 2 and Table 1 supply the parameter and excess formulas used to express it.",
+      "hypotheses": "The field is fixed to order two and the natural length n is at least six because c counts shared entangled pairs.",
+      "nonvacuity": "The length condition is conjoined to existence. Any proof of the positive proposition must provide an eligible length and a subspace satisfying all the ensuing conditions.",
+      "quantifiers": "Section 5 asks for a binary equality case. Lean quantifies existentially over the length and over a linear subspace at that length.",
+      "scope_and_credit": "Baek, Won and Kim pose the binary equality question in the cited version. Proposition 17 supplies the underlying inequality. The TrureTuring declaration has the negation as its conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All n sites enter the sum, including sites where either vector has pair (0,0). Those sites contribute zero to the pairing.",
+      "clause": "binary-symplectic-form",
+      "conclusion": "The form built from the cross-product sum gives the sender-space symplectic orthogonal used in the dual and radical definitions.",
+      "definitions": "The two functions list the x and z coordinates separately. The sum of cross-products agrees with the antisymmetric sum of §2 because subtraction equals addition over the field of order two.",
+      "dependencies": "Section 2 on p. 2 supplies the Pauli coordinate model and the symplectic form. The Lean construction checks linearity in both arguments.",
+      "hypotheses": "The fixed coefficient field is ZMod 2. Its characteristic makes the pairing alternating and its prime field trace is the identity.",
+      "nonvacuity": "The ambient form is nondegenerate. Pairing any nonzero coordinate with a vector supported in the complementary component of that site detects it.",
+      "quantifiers": "For each admitted n the ambient space contains all pairs of binary functions on Fin n, and the pairing ranges over all pairs of ambient vectors.",
+      "scope_and_credit": "This pairing specializes the source authors' model to binary linear sender subspaces, the field and code model of the equality question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hull construction works at n = 6 and at every larger length, with or without low-weight nonzero hull words.",
+      "clause": "symplectic-hull",
+      "conclusion": "Taking C = U^{⊥s} recovers a sender stabilizer space with hull H for any candidate U, establishing the converse identification.",
+      "definitions": "The meet with the orthogonal submodule is U ∩ U^{⊥s}. In the nondegenerate ambient space, U = C^{⊥s} gives U^{⊥s} = C and hence H = Hull(C).",
+      "dependencies": "Section 2 defines Hull(C) and C^{⊥s}. The finite-dimensional double-orthogonal identity for the ambient form relates that hull to the Lean radical.",
+      "hypotheses": "The ambient binary form is nondegenerate and symmetric in characteristic two, so the orthogonality convention yields the same submodule on either side.",
+      "nonvacuity": "H is determined by U and the ambient pairing. The dimension requirements give codimension four for H inside U and force the existence of nonradical words.",
+      "quantifiers": "For each candidate U the definition fixes H as its radical. A vector belongs to H exactly when it belongs to U and pairs to zero against every member of U.",
+      "scope_and_credit": "The hull and distance interpretation come from Baek, Won and Kim's §2. The Lean target leaves all hull weights unrestricted as in their code model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 the recovered C has dimension four and coincides with its four-dimensional hull. This agrees with zero entanglement in the source model.",
+      "clause": "dual-and-hull-dimensions",
+      "conclusion": "Conversely the stated dimensions give dim C = 2n − 8 and dim Hull(C) = 4. The source formulas recover k = 2 and c = n − 6.",
+      "definitions": "The source gives dim C = n − k + c and dim Hull(C) = n − k − c. Thus dim U = 2n − dim C = n + k − c.",
+      "dependencies": "The dimension formulas are from §2, p. 2. The ambient dimension is 2n, and nondegeneracy supplies the complementary dimensions.",
+      "hypotheses": "In the binary equality family k = 2 and c = n − 6. Substituting these values gives dim U = 8 and dim Hull(C) = 4.",
+      "nonvacuity": "The quotient U/H has dimension 8 − 4 = 4, which is twice the logical dimension. Its nonzero classes furnish the domain of the weight minimum.",
+      "quantifiers": "Both dimension equalities are required of the same existentially selected subspace U and its determined radical at the selected length.",
+      "scope_and_credit": "These dimensions encode the parameters of the binary equality case. The general inequality for small fields remains credited to Proposition 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero word has weight zero and a word with every coordinate pair nonzero has weight n.",
+      "clause": "symplectic-weight",
+      "conclusion": "Each site whose coordinate pair is nonzero contributes one unit of weight, including sites where both coordinate bits are one.",
+      "definitions": "The filter counts sites where both x and z bits vanish. Subtracting that cardinality from n counts the nonzero pairs in §2.",
+      "dependencies": "The Lean filter uses the zero of the product field type, which is the pair (0,0). Section 2 defines symplectic weight by this same coordinate support.",
+      "hypotheses": "The whole index set is Fin n, so the filtered set has cardinality at most n and the natural subtraction represents the exact complement cardinality.",
+      "nonvacuity": "Weight is an integer-valued count on a finite space. A candidate outside the radical is nonzero and therefore has at least one nonzero coordinate pair.",
+      "quantifiers": "The weight definition is available for every ambient word, and the proposition applies its distance conditions to words belonging to U outside H.",
+      "scope_and_credit": "This is the symplectic weight of the sender's qubits in the source model. The coordinate set has size n and describes the transmitted qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 both clauses use d = 3. The condition n ≥ 6 makes n − 3 genuine subtraction at all eligible lengths.",
+      "clause": "exact-distance",
+      "conclusion": "The lower bound and an equality witness together assert exact distance n − 3, the value forced by k = σ = 2.",
+      "definitions": "Section 2 defines the distance as the least symplectic weight in C^{⊥s} outside Hull(C). Under the dual and hull identifications this domain is U outside H.",
+      "dependencies": "Section 2, pp. 2–3, gives the exact minimum convention. Table 1 fixes σ and converts it to the target distance when k = σ = 2.",
+      "hypotheses": "The bound and the witness use the same n, U and H. Hull elements are exempt from both clauses, allowing the degeneracy included in §2.",
+      "nonvacuity": "The codimension of H in U makes the distance domain nonempty, and the explicit witness realizes the claimed minimum.",
+      "quantifiers": "The universal inequality covers every member of U outside H. An existential witness in that same domain must have weight exactly n − 3.",
+      "scope_and_credit": "Exact distance and the treatment of degenerate codes follow the source model. The fixed TrureTuring refutation covers the complete exact-minimum existence event.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9786a6376b108c7955c56216f43cb64a52a4df2e795f49209cd19c3f4b86f3a6",
+  "repository": "lean4human/L4H-20261209-131822-0B97-BaekWonKimBinarySingletonAttainment",
+  "reviewer_operation": "site-review-6RXOVMDJwZ8_GuOyD0DRXRVAprVE_BNrYGr4X8rIJYI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete binary attainment sentence in §5 of arXiv:2611.32126v1 is covered by the existential length and dual, the binary ambient form, the radical and its two dimension conditions, and the exact minimum outside the radical. Section 2 identifies codes with these sender subspaces and defines distance as a minimum. Table 1 converts k = σ = 2 and Δ = 0 into d = n − 3 and c = n − 6, making n ≥ 6 necessary and sufficient for the length and entanglement parameter relation. Taking the symplectic orthogonal recovers the sender stabilizer from a Lean witness. The ternary construction in §3.2.3 and the other open questions in §5 concern additional cases described separately in the paper.",
+  "source_digest": "bddc44449c29af6e0f651c9d297b589d5c3cd6a30c4befe148275f6e8dbabd54",
+  "target_id": "proposition"
+}

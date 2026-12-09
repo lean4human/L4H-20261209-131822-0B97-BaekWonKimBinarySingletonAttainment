@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an integer $n\\ge 6$ for which a binary linear entanglement-assisted stabilizer code $[\\![n,2,n-3;n-6]\\!]_2$ exists? Equivalently, can such a code with $k=\\sigma=2$ attain equality in the Brun–Devetak–Hsieh entanglement-assisted quantum Singleton bound?",
+      "id": "binary-existence",
+      "lean_fragment": "∃ (n : ℕ), 6 ≤ n ∧ ∃ U : Submodule (ZMod 2) (BinaryEAWord n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the symplectic model let $U=C^{\\perp_s}$ be the dual of the sender's binary stabilizer subspace $C$",
+      "id": "binary-symplectic-form",
+      "lean_fragment": "abbrev BinaryEAWord (n : ℕ) := (Fin n → ZMod 2) × (Fin n → ZMod 2)\n\ndef binaryEASymplecticPairing {n : ℕ} (u v : BinaryEAWord n) : ZMod 2 :=\n  ∑ i, (u.1 i * v.2 i + u.2 i * v.1 i)\n\ndef binaryEASymplecticForm (n : ℕ) : LinearMap.BilinForm (ZMod 2) (BinaryEAWord n) := by",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $H=U\\cap U^{\\perp_s}$",
+      "id": "symplectic-hull",
+      "lean_fragment": "def binaryEARadical {n : ℕ} (U : Submodule (ZMod 2) (BinaryEAWord n)) :\n    Submodule (ZMod 2) (BinaryEAWord n) :=\n  U ⊓ (binaryEASymplecticForm n).orthogonal U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\dim_{\\mathbb F_2}U=8$, $\\dim_{\\mathbb F_2}H=4$",
+      "id": "dual-and-hull-dimensions",
+      "lean_fragment": "Module.finrank (ZMod 2) U = 8 ∧\n    Module.finrank (ZMod 2) (binaryEARadical U) = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Symplectic weight counts the nonzero coordinate pairs.",
+      "id": "symplectic-weight",
+      "lean_fragment": "def binaryEAWeight {n : ℕ} (v : BinaryEAWord n) : ℕ :=\n  n - ((Finset.univ : Finset (Fin n)).filter fun i => (v.1 i, v.2 i) = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exact minimum symplectic weight $n-3$ on $U\\setminus H$. Symplectic weight counts the nonzero coordinate pairs. Degenerate codes are allowed, so words in $H$ have no weight restriction.",
+      "id": "exact-distance",
+      "lean_fragment": "(∀ v ∈ U, v ∉ binaryEARadical U → n - 3 ≤ binaryEAWeight v) ∧\n    (∃ v ∈ U, v ∉ binaryEARadical U ∧ binaryEAWeight v = n - 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb56359a07878544000665ff5948aca8b993fc7b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition uses the sender's symplectic dual, its radical and the exact distance outside the radical. A fixed TrureTuring declaration supplies a refutation of the binary existence claim.",
+      "credit": "Jae-Hyun Baek, Byung-Sun Won and Jon-Lark Kim pose the binary question in §5, p. 10 of arXiv:2611.32126v1. They establish the inequality in Proposition 17 and give the ternary equality example in §3.2.3, p. 8. The binary refutation is TrureTuring's D5.S3.Quantum.Codes.BinaryEAAttainmentRefutation.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The question asks whether any binary linear entanglement-assisted stabilizer code with two logical qubits and Singleton defect two can use exactly the number of entangled pairs specified by the Brun–Devetak–Hsieh bound.",
+      "statement": "Does there exist an integer $n\\ge 6$ for which a binary linear entanglement-assisted stabilizer code $[\\![n,2,n-3;n-6]\\!]_2$ exists? Equivalently, can such a code with $k=\\sigma=2$ attain equality in the Brun–Devetak–Hsieh entanglement-assisted quantum Singleton bound?",
+      "title": "Baek–Won–Kim question on binary attainment of the Brun–Devetak–Hsieh entanglement-assisted quantum Singleton bound"
+    },
+    "zh": {
+      "contribution": "Lean 用发送方稳定子的辛对偶、其根空间及根空间外的精确距离表达存在命题。TrureTuring 的固定声明给出该二元存在命题的否证。",
+      "credit": "Jae-Hyun Baek、Byung-Sun Won 和 Jon-Lark Kim 在 arXiv:2611.32126v1 第 5 节第 10 页提出二元问题，在命题 17 证明不等式，并在第 3.2.3 节第 8 页给出三元取等例。二元否证归于 TrureTuring 固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 D5.S3.Quantum.Codes.BinaryEAAttainmentRefutation.result。",
+      "motivation": "原题问，在逻辑量子比特数和 Singleton 亏格均为二时，是否有二元线性纠缠辅助稳定子码，恰好使用 Brun–Devetak–Hsieh 界所要求的纠缠对数。",
+      "statement": "是否存在整数 $n\\ge 6$，使得存在二元线性纠缠辅助稳定子码 $[\\![n,2,n-3;n-6]\\!]_2$？等价地，当 $k=\\sigma=2$ 时，这类码能否在 Brun–Devetak–Hsieh 纠缠辅助量子 Singleton 界中达到等号？",
+      "title": "Baek–Won–Kim 关于二元码达到 Brun–Devetak–Hsieh 纠缠辅助量子 Singleton 界的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-131822-0B97-BaekWonKimBinarySingletonAttainment",
+  "review_scope": {
+    "boundary_cases": "Length six is included and gives c = 0 and d = 3. The natural subtractions for distance and weight represent exact counts. Low-weight words of the radical are permitted.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts that some n and some dual U satisfy both dimensions and have a least nonradical weight of exactly n − 3.",
+      "correspondence": "Nondegeneracy yields U = C^{⊥s}, C = U^{⊥s} and H = Hull(C). Substituting the dimensions recovers k = 2 and c = n − 6. The universal and existential weight clauses recover the source distance in both directions.",
+      "definitions": "The finite ambient space consists of pairs of binary coordinates at each site. The alternating form, radical and count of nonzero coordinate pairs encode the §2 symplectic model.",
+      "hypotheses": "The equality parameters give d = n − 3 and c = n − 6, with c nonnegative. Under the source dimension formulas the dual and hull have dimensions eight and four.",
+      "reviewer": "site-review-6RXOVMDJwZ8_GuOyD0DRXRVAprVE_BNrYGr4X8rIJYI",
+      "scope": "The proposition addresses binary linear stabilizer codes, including degenerate ones. Its source is the binary equality sentence in §5. Proposition 17 and the ternary example provide context.",
+      "source_statement": "The p. 10 §5 question asks whether the BDH inequality of Proposition 17 can be attained by a binary linear EA stabilizer code with k = σ = 2."
+    },
+    "dependencies": "Section 2 on pp. 2–3 gives the stabilizer dimensions and exact distance. Table 1 and Eq. (2) express defect and violation. Proposition 17 and §3.2.3 give the bound and the ternary equality example respectively.",
+    "domains": "The length is a natural number at least six. Subspaces are linear over ZMod 2 in the vector space of pairs of functions on Fin n, and both weight clauses range over the dual outside its radical.",
+    "nonvacuity": "Dim U = 8 and dim H = 4 ensure that the nonradical part of U is nonempty. The witness clause requires the minimum weight to be realized there.",
+    "preparer": "site-publication-fb56359a07878544000665ff5948aca8b993fc7b",
+    "reviewer": "site-review-6RXOVMDJwZ8_GuOyD0DRXRVAprVE_BNrYGr4X8rIJYI",
+    "source_sha256": "bddc44449c29af6e0f651c9d297b589d5c3cd6a30c4befe148275f6e8dbabd54",
+    "target_digest": "8eb9e55d661707609888c8323ae562407a7e1fd9bac5008458f33758a03f00c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jae-Hyun Baek",
+      "Byung-Sun Won",
+      "Jon-Lark Kim"
+    ],
+    "locator": "§5, p. 10, paragraph beginning “Several questions remain open,” sentence ending “binary attainment is open.” Code model and distance in §2, pp. 2–3. Bound in Proposition 17, Appendix B.4, p. 18.",
+    "path": "README.md",
+    "prior_credit": "The source authors establish the inequality in Proposition 17 and give a ternary equality example in §3.2.2, p. 8. TrureTuring records a refutation of the binary existential claim as D5.S3.Quantum.Codes.BinaryEAAttainmentRefutation.result.",
+    "revision": "fb56359a07878544000665ff5948aca8b993fc7b",
+    "sha256": "bddc44449c29af6e0f651c9d297b589d5c3cd6a30c4befe148275f6e8dbabd54"
+  },
+  "source_digest": "bddc44449c29af6e0f651c9d297b589d5c3cd6a30c4befe148275f6e8dbabd54",
+  "sources": {
+    "README.md": {
+      "sha256": "bddc44449c29af6e0f651c9d297b589d5c3cd6a30c4befe148275f6e8dbabd54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Field.ZMod\nimport Mathlib.LinearAlgebra.BilinearForm.Orthogonal\nimport Mathlib.LinearAlgebra.Dimension.Finrank\nimport Mathlib.Tactic.Ring\n\nopen scoped BigOperators\n\n/-- The position and momentum bits at each of the `n` qubits. -/\nabbrev BinaryEAWord (n : ℕ) := (Fin n → ZMod 2) × (Fin n → ZMod 2)\n\ndef binaryEASymplecticPairing {n : ℕ} (u v : BinaryEAWord n) : ZMod 2 :=\n  ∑ i, (u.1 i * v.2 i + u.2 i * v.1 i)\n\ndef binaryEASymplecticForm (n : ℕ) : LinearMap.BilinForm (ZMod 2) (BinaryEAWord n) := by\n  refine LinearMap.mk₂ (ZMod 2) binaryEASymplecticPairing ?_ ?_ ?_ ?_\n  · intro u v w\n    simp only [binaryEASymplecticPairing, Prod.fst_add, Prod.snd_add, Pi.add_apply]\n    rw [← Finset.sum_add_distrib]\n    apply Finset.sum_congr rfl\n    intro i _\n    ring\n  · intro a u w\n    simp only [binaryEASymplecticPairing, Prod.smul_fst, Prod.smul_snd, Pi.smul_apply, smul_eq_mul]\n    rw [Finset.mul_sum]\n    apply Finset.sum_congr rfl\n    intro i _\n    ring\n  · intro u v w\n    simp only [binaryEASymplecticPairing, Prod.fst_add, Prod.snd_add, Pi.add_apply]\n    rw [← Finset.sum_add_distrib]\n    apply Finset.sum_congr rfl\n    intro i _\n    ring\n  · intro a u w\n    simp only [binaryEASymplecticPairing, Prod.smul_fst, Prod.smul_snd, Pi.smul_apply, smul_eq_mul]\n    rw [Finset.mul_sum]\n    apply Finset.sum_congr rfl\n    intro i _\n    ring\n\ndef binaryEARadical {n : ℕ} (U : Submodule (ZMod 2) (BinaryEAWord n)) :\n    Submodule (ZMod 2) (BinaryEAWord n) :=\n  U ⊓ (binaryEASymplecticForm n).orthogonal U\n\n/-- Symplectic weight counts sites whose pair of bits is nonzero. -/\ndef binaryEAWeight {n : ℕ} (v : BinaryEAWord n) : ℕ :=\n  n - ((Finset.univ : Finset (Fin n)).filter fun i => (v.1 i, v.2 i) = 0).card\n\n/-- The binary attainment question of Baek–Won–Kim, §5, p. 10. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ), 6 ≤ n ∧ ∃ U : Submodule (ZMod 2) (BinaryEAWord n),\n    Module.finrank (ZMod 2) U = 8 ∧\n    Module.finrank (ZMod 2) (binaryEARadical U) = 4 ∧\n    (∀ v ∈ U, v ∉ binaryEARadical U → n - 3 ≤ binaryEAWeight v) ∧\n    (∃ v ∈ U, v ∉ binaryEARadical U ∧ binaryEAWeight v = n - 3)\n",
+    "state": "preparing",
+    "target_digest": "8eb9e55d661707609888c8323ae562407a7e1fd9bac5008458f33758a03f00c4"
+  },
+  "target_id": "proposition"
+}
