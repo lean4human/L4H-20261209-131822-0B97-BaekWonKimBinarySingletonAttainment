@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-131822-0B97-BaekWonKimBinarySingletonAttainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an integer $n\\ge 6$ for which a binary linear entanglement-assisted stabilizer code $[\\![n,2,n-3;n-6]\\!]_2$ exists? Equivalently, can such a code with $k=\\sigma=2$ attain equality in the Brun–Devetak–Hsieh entanglement-assisted quantum Singleton bound?",
+          "title": "Baek–Won–Kim question on binary attainment of the Brun–Devetak–Hsieh entanglement-assisted quantum Singleton bound",
+          "value": "The question asks whether the inequality gives the exact number of shared entangled pairs for any length in this binary family."
+        },
+        "zh": {
+          "statement": "是否存在整数 $n\\ge 6$，使得存在二元线性纠缠辅助稳定子码 $[\\![n,2,n-3;n-6]\\!]_2$？等价地，当 $k=\\sigma=2$ 时，这类码能否在 Brun–Devetak–Hsieh 纠缠辅助量子 Singleton 界中达到等号？",
+          "title": "Baek–Won–Kim 关于二元码达到 Brun–Devetak–Hsieh 纠缠辅助量子 Singleton 界的问题",
+          "value": "该问题考察这一二元码族中，是否有某个码长能够恰好使用该不等式所要求的纠缠对数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jae-Hyun Baek",
+          "Byung-Sun Won",
+          "Jon-Lark Kim"
+        ],
+        "locator": "§5, p. 10, paragraph beginning “Several questions remain open,” sentence ending “binary attainment is open.” Code model and distance in §2, pp. 2–3. Bound in Proposition 17, Appendix B.4, p. 18.",
+        "path": "README.md",
+        "prior_credit": "The source authors establish the inequality in Proposition 17 and give a ternary equality example in §3.2.2, p. 8. TrureTuring records a refutation of the binary existential claim as D5.S3.Quantum.Codes.BinaryEAAttainmentRefutation.result.",
+        "revision": "fb56359a07878544000665ff5948aca8b993fc7b",
+        "sha256": "bddc44449c29af6e0f651c9d297b589d5c3cd6a30c4befe148275f6e8dbabd54"
+      },
+      "state": "preparing",
+      "target_digest": "8eb9e55d661707609888c8323ae562407a7e1fd9bac5008458f33758a03f00c4"
+    }
+  }
 }
